@@ -1,0 +1,139 @@
+{% extends 'base.html' %} {% block head %}
+<title>Home</title>
+<style>
+  table {
+    width: calc(100% - 40px);
+    margin: 20px;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+  }
+  th {
+    background: #333;
+    color: #fff;
+  }
+  tr:nth-child(even) {
+    background: #f2f2f2;
+  }
+
+  form {
+    background: #fff;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+  }
+  input,
+  textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  .submit {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: #007bff;
+    border: none;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .submit:hover {
+    background: #0056b3;
+  }
+  .filter-form {
+    background: #eef2f7;
+    padding: 15px 20px;
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .filter-form label {
+    margin: 0;
+    font-weight: bold;
+  }
+  .filter-form select {
+    width: auto;
+    min-width: 120px;
+    padding: 8px;
+  }
+</style>
+{% endblock head %} {% block body %}
+
+<!-- Student Form -->
+<h2 id="students">Add Student</h2>
+
+<form method="POST">
+  {% csrf_token %}
+  <label>Name</label>
+  <input type="text" name="name" />
+  <label>Department</label>
+  <input type="text" name="dept" />
+  <label>Grade</label>
+  <input type="text" name="grade" />
+  <label>Contact</label>
+  <input type="text" name="contact" />
+  <input type="submit" value="Submit" class="submit" />
+</form>
+<h1>School Data Tables</h1>
+<!-- Student Table -->
+<h2>Students</h2>
+<form method="GET" class="filter-form">
+  <label>Filter:</label>
+  <select name="dept">
+      <option value="" selected>Select Dept</option>
+
+    {% for i in filters.dept %}
+    <option value="{{i}}" {% if i == selectedDept %}
+        selected
+    {% endif %}>{{i}}</option>
+    {% endfor %}
+  </select>
+  <select name="gpa">
+      <option value="" selected>Select GPA</option>
+    {% for i in filters.gpa %}
+    <option value="{{i}}" 
+    {% if i == selectedGPA %}
+        selected
+    {% endif %}
+        >{{i}}</option>
+    {% endfor %}
+  </select>
+  <input type="submit" value="Submit" class="submit" />
+  
+  <a href="{% url 'home' %}" class="submit">Clear</a>
+</form>
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Department</th>
+    <th>GPA</th>
+    <th>Contact</th>
+  </tr>
+
+  {% for i in students %}
+
+  <tr>
+    <td>{{i.name}}</td>
+    <td>{{i.dept}}</td>
+    <td>{{i.gpa}}</td>
+    <td>{{i.contact}}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock body %}
